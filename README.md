@@ -12,7 +12,7 @@ Tech stack: **Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · Prisma +
 
 ---
 
-## Getting started
+## Getting Started
 
 ```bash
 cd grievance-portal
@@ -24,7 +24,7 @@ npm run dev          # http://localhost:3000
 
 Set `DATABASE_URL` and `DIRECT_URL` in `.env` to your PostgreSQL database before running database commands. For local photo uploads, set `BLOB_READ_WRITE_TOKEN` from your Vercel Blob store.
 
-Other scripts: `npm run build` / `npm start` (production), `npm run lint`, `npm test`, `npm run db:migrate` (apply committed production migrations).
+Other Scripts: `npm run build` / `npm start` (production), `npm run lint`, `npm test`, `npm run db:migrate` (apply committed production migrations).
 
 ### Demo accounts (password: `password123`)
 
@@ -56,7 +56,7 @@ All the checks are simple, explainable heuristics. No external AI service is use
 | Photo reused elsewhere | Same photo, location > 1 km away → suspicious | `index.js` |
 | Edited image | EXIF "Software" tag mentions an editor | `image.js` |
 | Spliced region | **Error Level Analysis**: re-save at q90, compare 16×16 blocks; one block standing out > 2.2× from the 90th percentile → flag | `image.js` |
-| Screenshot / downloaded | No camera EXIF, PNG format, tiny resolution → lower score | `image.js` |
+| Screenshot / Downloaded | No camera EXIF, PNG format, tiny resolution → lower score | `image.js` |
 
 The ELA threshold was tuned on sample photos. Natural photos scored 1.0–2.1; spliced test images scored 2.4–3.1. A heavily compressed splice can slip under the threshold. Results are **advisory**: officers make the final decision.
 
