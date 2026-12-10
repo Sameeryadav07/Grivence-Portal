@@ -26,18 +26,20 @@ Set `DATABASE_URL` and `DIRECT_URL` in `.env` to your PostgreSQL database before
 
 Other Scripts: `npm run build` / `npm start` (production), `npm run lint`, `npm test`, `npm run db:migrate` (apply committed production migrations).
 
-### Demo accounts (password: `password123`)
+### Demo accounts
 
-| Role | Email |
-|---|---|
-| Citizen | `citizen@example.com` (or register a new one) |
-| Admin (all departments) | `admin@gov.in` |
-| Officer – Public Works | `pwd@gov.in` |
-| Officer – Water | `water@gov.in` |
-| Officer – Electricity | `electricity@gov.in` |
-| Officer – Sanitation | `sanitation@gov.in` |
-| Officer – Police | `police@gov.in` |
-| Officer – General Admin | `admin-dept@gov.in` |
+| Role | Email | Password |
+|---|---|---|
+| Admin (all departments) | `admin@gov.in` | `ChooseARealPassword123` |
+| Officer – Public Works Department | `pwd@gov.in` | `HS4ePIEDAo7nODok` |
+| Officer – Water Supply & Sewerage Board | `water@gov.in` | `HS4ePIEDAo7nODok` |
+| Officer – Electricity Department | `electricity@gov.in` | `HS4ePIEDAo7nODok` |
+| Officer – Municipal Sanitation Department | `sanitation@gov.in` | `HS4ePIEDAo7nODok` |
+| Officer – Police & Public Safety | `police@gov.in` | `HS4ePIEDAo7nODok` |
+| Officer – General Administration | `admin-dept@gov.in` | `HS4ePIEDAo7nODok` |
+| Citizen | `citizen@example.com` (or register a new one) | `HS4ePIEDAo7nODok` |
+
+Officers can only see complaints from their own department; the admin sees all departments.
 
 **Try the fake-detection:** file a complaint with a photo, then file another with the **same photo** but coordinates far away (e.g. 19.07, 72.87). The second one is flagged as *duplicate + suspicious*. A photo edited in Photoshop/GIMP/Snapseed (which write their name into EXIF) is also flagged.
 
